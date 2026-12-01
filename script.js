@@ -4,7 +4,7 @@ let startupLoaderDismissed = false;
 function dismissStartupLoader() {
   if (!startupLoader || startupLoaderDismissed) return;
   startupLoaderDismissed = true;
-  const visibleFor = Math.max(0, 1400 - (performance.now() - startupLoaderStartedAt));
+  const visibleFor = Math.max(0, 3000 - (performance.now() - startupLoaderStartedAt));
   window.setTimeout(() => {
     startupLoader.classList.add('is-hidden');
     document.body.classList.remove('is-loading');
