@@ -1,3 +1,20 @@
+const startupLoader = document.getElementById('startup-loader');
+const startupLoaderStartedAt = performance.now();
+let startupLoaderDismissed = false;
+function dismissStartupLoader() {
+  if (!startupLoader || startupLoaderDismissed) return;
+  startupLoaderDismissed = true;
+  const visibleFor = Math.max(0, 1400 - (performance.now() - startupLoaderStartedAt));
+  window.setTimeout(() => {
+    startupLoader.classList.add('is-hidden');
+    document.body.classList.remove('is-loading');
+    window.setTimeout(() => startupLoader.remove(), 600);
+  }, visibleFor);
+}
+if (document.readyState === 'complete') dismissStartupLoader();
+else window.addEventListener('load', dismissStartupLoader, { once: true });
+window.setTimeout(dismissStartupLoader, 4500);
+
 const quizzes = {
   math: { name: 'Mathematics', questions: [
     { q: 'What is 8 × 7?', options: ['54', '56', '64', '48'], answer: 1, note: '8 groups of 7 make 56.' },
